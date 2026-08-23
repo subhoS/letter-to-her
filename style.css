@@ -14,7 +14,6 @@
 }
 
 body {
-    /* Scrapbook Notebook Background */
     background-color: var(--paper-bg);
     background-image: 
         linear-gradient(90deg, transparent 9%, var(--margin-red) 9%, var(--margin-red) 9.2%, transparent 9.2%),
@@ -29,6 +28,56 @@ body {
     overflow-x: hidden;
     position: relative;
     cursor: none;
+}
+
+/* Countdown Styles */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100dvh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50000;
+    background-color: var(--paper-bg);
+    background-image: inherit;
+    background-size: inherit;
+}
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+.time-box {
+    background: #fff;
+    border: 2px dashed #ffb6c1;
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 75px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: rotate(-2deg);
+}
+.time-box:nth-child(even) {
+    transform: rotate(3deg);
+    border-color: #9370db;
+}
+.time-box span:first-child {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+.time-label {
+    font-family: 'Kalam', cursive;
+    font-size: 1.2rem;
+    color: #555;
 }
 
 /* GitHub Link */
@@ -101,7 +150,7 @@ body {
 /* Highly Creative 3D Stickers */
 .sticker-wrapper {
     position: absolute;
-    z-index: 5;
+    z-index: 20; /* Keep above card so tooltips don't get trapped */
     animation: float-sticker 6s ease-in-out infinite;
     /* Creating the white die-cut border effect around transparent PNGs */
     filter: 
@@ -148,17 +197,17 @@ body {
     transform-origin: center;
 }
 
-/* Distribute her favorite stickers */
-.fav-1 { top: 8%; left: 12%; animation-delay: 0s; transform: rotate(-15deg); } /* Orchid */
-.fav-2 { top: 15%; right: 10%; animation-delay: 1.2s; transform: rotate(20deg); } /* Red Rose */
-.fav-3 { bottom: 25%; right: 15%; animation-delay: 0.5s; transform: rotate(-10deg); } /* Yellow Rose */
-.fav-4 { bottom: 12%; left: 8%; animation-delay: 2.1s; transform: rotate(15deg); } /* Cat */
-.fav-5 { top: 45%; right: 5%; animation-delay: 0.8s; transform: rotate(-5deg); } /* Fish */
-.fav-6 { top: 30%; left: 5%; animation-delay: 1.5s; transform: rotate(25deg); } /* Cake */
-.fav-7 { bottom: 35%; left: 18%; animation-delay: 2.5s; transform: rotate(-20deg); } /* Ice Cream */
-.fav-8 { top: 75%; right: 25%; animation-delay: 0.3s; transform: rotate(10deg); } /* Bike */
-.fav-9 { top: 5%; left: 45%; animation-delay: 1.8s; transform: rotate(-5deg); } /* Palette */
-.fav-10 { top: 60%; left: 85%; animation-delay: 3s; transform: rotate(-25deg); } /* Airplane */
+/* Distribute her favorite stickers subtly and spaciously */
+.fav-1 { top: 12%; left: 10%; animation-delay: 0s; transform: rotate(-15deg); } /* Orchid */
+.fav-2 { top: 14%; right: 15%; animation-delay: 1.2s; transform: rotate(20deg); } /* Red Rose */
+.fav-3 { bottom: 45%; right: 8%; animation-delay: 0.5s; transform: rotate(-10deg); } /* Yellow Rose */
+.fav-4 { bottom: 12%; left: 12%; animation-delay: 2.1s; transform: rotate(15deg); } /* Cat */
+.fav-5 { top: 38%; right: 12%; animation-delay: 0.8s; transform: rotate(-5deg); } /* Fish */
+.fav-6 { top: 42%; left: 8%; animation-delay: 1.5s; transform: rotate(25deg); } /* Cake */
+.fav-7 { bottom: 25%; left: 20%; animation-delay: 2.5s; transform: rotate(-20deg); } /* Ice Cream */
+.fav-8 { bottom: 8%; right: 35%; animation-delay: 0.3s; transform: rotate(10deg); } /* Bike */
+.fav-9 { top: 6%; left: 35%; animation-delay: 1.8s; transform: rotate(-5deg); } /* Palette */
+.fav-10 { bottom: 18%; right: 12%; animation-delay: 3s; transform: rotate(-25deg); } /* Airplane */
 
 @keyframes float-sticker {
     0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
@@ -218,8 +267,9 @@ body {
     text-align: center;
     line-height: 1.2;
     transform: rotate(15deg);
-    pointer-events: none;
-    z-index: 15;
+    pointer-events: auto; /* Allow clicks for easter egg */
+    cursor: pointer;
+    z-index: 25;
     mask-image: radial-gradient(black, transparent 150%);
     -webkit-mask-image: radial-gradient(black, transparent 150%);
 }
@@ -385,7 +435,24 @@ body {
     font-size: clamp(1.5rem, 3vw, 2.2rem);
     font-family: 'Caveat', cursive;
     color: var(--border);
-    margin-bottom: 40px;
+    margin-bottom: 20px;
+}
+
+.deep-message-container {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px dashed #ffb6c1;
+    border-radius: 10px;
+    padding: 20px 30px;
+    margin: 0 auto 40px auto;
+    max-width: 800px;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+}
+
+.deep-message {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    line-height: 1.6;
+    color: #444;
 }
 
 /* Stunning Masonry/Grid Gallery for Polaroids */
@@ -414,7 +481,7 @@ body {
 
 /* Hand-written text on Polaroids */
 .polaroid::after {
-    content: "Subhadeep & Sulagna";
+    content: attr(data-caption);
     position: absolute;
     bottom: 15px;
     left: 50%;
@@ -458,9 +525,19 @@ body {
     * { cursor: auto !important; }
     
     .sticker-wrapper { 
-        /* Scale down stickers on mobile */
         transform: scale(0.6) !important; 
         opacity: 0.8;
+        pointer-events: none; /* Prevent blocking clicks on mobile */
+    }
+    
+    .github-link {
+        top: auto;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+        font-size: 0.8rem;
+        padding: 6px 12px;
     }
     
     .card { padding: 25px 15px; margin: 20px 10px; }
@@ -472,4 +549,53 @@ body {
     .polaroid { padding: 10px 10px 45px 10px; }
     .polaroid img { height: 160px; }
     .polaroid::after { font-size: 1.2rem; bottom: 10px; }
+}
+
+/* Lightbox Modal for Uncropped Images */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border: 10px solid #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.lightbox.active .lightbox-img {
+    transform: scale(1);
+}
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 4rem;
+    color: #fff;
+    cursor: pointer;
+    font-family: sans-serif;
+    transition: color 0.2s;
+    line-height: 1;
+}
+.lightbox-close:hover {
+    color: #ffb6c1;
 }

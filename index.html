@@ -13,16 +13,44 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
 </head>
 <body>
-    <!-- GitHub Link for template -->
-    <a href="https://github.com/subhoS/letter-to-her" target="_blank" class="github-link" title="Fork this project on GitHub">
-        <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f496.svg" alt="Fork on GitHub" width="24"> Fork this Template
-    </a>
+    <!-- Countdown Screen -->
+    <div id="countdown-screen" class="countdown-container">
+        <div class="card airmail-card">
+            <div class="washi-tape tape-1"></div>
+            <div class="washi-tape tape-2"></div>
+            <div class="postmark">
+                <span>PRIORITY<br>WAIT</span>
+            </div>
+            <div class="card-inner">
+                <div class="badge-container">
+                    <span class="scrapbook-badge" style="background:#ffb6c1; color:#333;">Top Secret 💌</span>
+                </div>
+                <h1 class="title">No peeking! 🙈</h1>
+                <p class="bottom-note" style="text-align: center; justify-content: center; border: none; background: transparent; padding: 0;">
+                    Something incredibly special unlocks on August 27th...
+                </p>
+                <div class="timer">
+                    <div class="time-box"><span id="cd-days">00</span><span class="time-label">Days</span></div>
+                    <div class="time-box"><span id="cd-hours">00</span><span class="time-label">Hours</span></div>
+                    <div class="time-box"><span id="cd-mins">00</span><span class="time-label">Mins</span></div>
+                    <div class="time-box"><span id="cd-secs">00</span><span class="time-label">Secs</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-outline" id="cursor-outline"></div>
+    <!-- Main App Content (Hidden until unlocked) -->
+    <div id="main-app" class="hidden">
+        <!-- GitHub Link for template -->
+        <a href="https://github.com/subhoS/letter-to-her" target="_blank" class="github-link" title="Fork this project on GitHub">
+            <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f496.svg" alt="Fork on GitHub" width="24"> Fork this Template
+        </a>
 
-    <div id="container" class="container">
+        <!-- Custom Cursor -->
+        <div class="cursor-dot" id="cursor-dot"></div>
+        <div class="cursor-outline" id="cursor-outline"></div>
+
+        <div id="container" class="container">
         <!-- 3D High-Quality Stickers floating around -->
         <div class="sticker-wrapper fav-1" data-tooltip="Because you love orchids! 🌸"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f338.svg" alt="Orchid"></div>
         <div class="sticker-wrapper fav-2" data-tooltip="A beautiful maroon rose for you 🌹"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f339.svg" alt="Red Rose"></div>
@@ -80,11 +108,18 @@
             <h1 class="title success-title">YAYYYYY! ❤️✨</h1>
             <p class="handwritten-subtitle">My whole world. Love, Subhadeep</p>
             
+            <div class="deep-message-container">
+                <p class="deep-message">
+                    Sulagna, you are the most beautiful thing that has ever happened to me. Every single day with you is a blessing, and even though there are miles between us right now, my heart is right there with you. I am so incredibly happy and proud to have you in my life. You mean the absolute world to me, and I can't wait to spend forever making sure you know that.
+                </p>
+            </div>
+
             <div id="gallery" class="gallery">
                 <!-- Images will be injected here via JS -->
             </div>
         </div>
     </div>
+    </div> <!-- Close main-app -->
     
     <script src="script.js"></script>
 </body>
