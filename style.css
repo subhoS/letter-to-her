@@ -1,0 +1,475 @@
+:root {
+    --paper-bg: #fdfaf3; /* Cream notebook color */
+    --line-blue: #d4e4f7;
+    --margin-red: #fca5a5;
+    --primary: #FF69B4;
+    --text: #333333;
+    --border: #222222;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Scrapbook Notebook Background */
+    background-color: var(--paper-bg);
+    background-image: 
+        linear-gradient(90deg, transparent 9%, var(--margin-red) 9%, var(--margin-red) 9.2%, transparent 9.2%),
+        linear-gradient(transparent 95%, var(--line-blue) 95%);
+    background-size: 100% 35px;
+    font-family: 'Kalam', cursive;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    position: relative;
+    cursor: none;
+}
+
+/* GitHub Link */
+.github-link {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    padding: 8px 15px;
+    border: 2px dashed #ffb6c1;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    z-index: 1000;
+    transition: all 0.2s;
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+.github-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px rgba(255, 182, 193, 0.5);
+}
+
+/* Custom Cursors */
+.cursor-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px dashed var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9998;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Highly Creative 3D Stickers */
+.sticker-wrapper {
+    position: absolute;
+    z-index: 5;
+    animation: float-sticker 6s ease-in-out infinite;
+    /* Creating the white die-cut border effect around transparent PNGs */
+    filter: 
+        drop-shadow(2px 0px 0px white) 
+        drop-shadow(0px 2px 0px white)
+        drop-shadow(-2px 0px 0px white) 
+        drop-shadow(0px -2px 0px white)
+        drop-shadow(4px 4px 5px rgba(0,0,0,0.2));
+    cursor: pointer; /* To indicate they are interactive */
+}
+
+/* Tooltip for the stickers */
+.sticker-wrapper::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px) scale(0.9);
+    background: #fff;
+    padding: 8px 15px;
+    border: 2px dashed #ffb6c1;
+    border-radius: 12px;
+    font-family: 'Kalam', cursive;
+    font-size: 1.2rem;
+    color: #333;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 3px 3px 0px rgba(255, 105, 180, 0.3);
+    z-index: 100;
+}
+
+/* Cancel out the white drop-shadow filter from parent so text looks sharp */
+.sticker-wrapper:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0px) scale(1);
+}
+
+.sticker-img {
+    width: clamp(60px, 8vw, 120px);
+    height: auto;
+    display: block;
+    transform-origin: center;
+}
+
+/* Distribute her favorite stickers */
+.fav-1 { top: 8%; left: 12%; animation-delay: 0s; transform: rotate(-15deg); } /* Orchid */
+.fav-2 { top: 15%; right: 10%; animation-delay: 1.2s; transform: rotate(20deg); } /* Red Rose */
+.fav-3 { bottom: 25%; right: 15%; animation-delay: 0.5s; transform: rotate(-10deg); } /* Yellow Rose */
+.fav-4 { bottom: 12%; left: 8%; animation-delay: 2.1s; transform: rotate(15deg); } /* Cat */
+.fav-5 { top: 45%; right: 5%; animation-delay: 0.8s; transform: rotate(-5deg); } /* Fish */
+.fav-6 { top: 30%; left: 5%; animation-delay: 1.5s; transform: rotate(25deg); } /* Cake */
+.fav-7 { bottom: 35%; left: 18%; animation-delay: 2.5s; transform: rotate(-20deg); } /* Ice Cream */
+.fav-8 { top: 75%; right: 25%; animation-delay: 0.3s; transform: rotate(10deg); } /* Bike */
+.fav-9 { top: 5%; left: 45%; animation-delay: 1.8s; transform: rotate(-5deg); } /* Palette */
+.fav-10 { top: 60%; left: 85%; animation-delay: 3s; transform: rotate(-25deg); } /* Airplane */
+
+@keyframes float-sticker {
+    0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+    50% { transform: translateY(-15px) rotate(var(--rot, 5deg)); }
+}
+
+/* Scrapbook Main Card */
+.card {
+    background-color: #ffffff;
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png'); /* Subtle paper texture */
+    padding: clamp(30px, 5vw, 60px);
+    text-align: center;
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.1),
+        0 0 0 1px rgba(0,0,0,0.05);
+    max-width: 750px;
+    width: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    z-index: 10;
+    margin: 40px 0;
+    border-radius: 4px;
+}
+
+/* Airmail style border for Long Distance theme */
+.airmail-card {
+    border: 8px solid transparent;
+    background: 
+        linear-gradient(#fff, #fff) padding-box,
+        repeating-linear-gradient(
+            -45deg,
+            #e74c3c 0, #e74c3c 15px,
+            transparent 15px, transparent 30px,
+            #3498db 30px, #3498db 45px,
+            transparent 45px, transparent 60px
+        ) border-box;
+}
+
+/* Postmark Stamp */
+.postmark {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 80px;
+    height: 80px;
+    border: 3px double rgba(220, 38, 38, 0.6); /* Faded red ink */
+    border-radius: 50%;
+    color: rgba(220, 38, 38, 0.7);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 1.2;
+    transform: rotate(15deg);
+    pointer-events: none;
+    z-index: 15;
+    mask-image: radial-gradient(black, transparent 150%);
+    -webkit-mask-image: radial-gradient(black, transparent 150%);
+}
+
+.postmark::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    border: 1px dashed rgba(220, 38, 38, 0.5);
+    border-radius: 50%;
+}
+
+/* Washi Tape Details */
+.washi-tape {
+    position: absolute;
+    background-color: rgba(255, 182, 193, 0.6); /* Semi-transparent pink tape */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    backdrop-filter: blur(2px);
+}
+.tape-1 {
+    width: 150px; height: 35px; top: -15px; left: -20px;
+    transform: rotate(-15deg);
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.3) 10px, rgba(255,255,255,0.3) 20px);
+}
+.tape-2 {
+    width: 120px; height: 35px; bottom: -15px; right: -20px;
+    transform: rotate(-20deg);
+    background-color: rgba(147, 112, 219, 0.6); /* Purple tape */
+}
+.tape-3 {
+    width: 100px; height: 25px; top: -10px; left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    background-color: rgba(255, 222, 89, 0.7); /* Yellow tape */
+    z-index: 20;
+}
+
+.card-inner { transform: translateZ(20px); }
+
+.badge-container { margin-bottom: 25px; }
+
+.scrapbook-badge {
+    background-color: var(--primary);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    padding: 8px 20px;
+    border-radius: 3px;
+    display: inline-block;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.8);
+    transform: rotate(-2deg);
+}
+
+.title {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    color: var(--border);
+    margin-bottom: 25px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.highlight {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.scrapbook-photo {
+    display: inline-block;
+    background: #fff;
+    padding: 15px 15px 45px 15px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.15);
+    position: relative;
+    margin-bottom: 35px;
+    transform: rotate(3deg);
+}
+
+.main-gif {
+    width: 100%;
+    max-width: 280px;
+    display: block;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 3vw, 30px);
+    position: relative;
+    min-height: 80px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+/* Scrapbook Hand-drawn Buttons */
+.btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    padding: 12px 35px;
+    background: transparent;
+    border: 3px solid var(--border);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; /* Hand-drawn box effect */
+    transition: all 0.2s ease;
+    cursor: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.8);
+}
+
+.yes-btn {
+    background-color: #d1fae5; /* Pastel green */
+    color: var(--border);
+    z-index: 2;
+}
+
+.yes-btn:hover {
+    background-color: #a7f3d0;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.8);
+}
+
+.no-btn { background-color: #ffe4e6; color: var(--border); position: relative; z-index: 3; }
+
+.hidden { display: none !important; }
+
+/* Bottom Note section */
+.bottom-note-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 2px dashed #ccc;
+}
+
+.inline-sticker {
+    width: 40px;
+    filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.2));
+}
+
+.bottom-note {
+    font-family: 'Kalam', cursive;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: #444;
+    text-align: left;
+}
+
+/* Success Card */
+#success-card {
+    max-width: 1200px;
+}
+
+.success-title {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--primary);
+    transform: rotate(-2deg);
+}
+
+.handwritten-subtitle {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-family: 'Caveat', cursive;
+    color: var(--border);
+    margin-bottom: 40px;
+}
+
+/* Stunning Masonry/Grid Gallery for Polaroids */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 40px;
+    padding: 20px;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 60px 15px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: #f0f0f0;
+}
+
+/* Hand-written text on Polaroids */
+.polaroid::after {
+    content: "Subhadeep & Sulagna";
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: #111;
+    white-space: nowrap;
+}
+
+/* Adding tiny washi tape to some polaroids */
+.polaroid::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 20px;
+    background: rgba(147, 112, 219, 0.5);
+    z-index: 10;
+}
+
+.polaroid:nth-child(even)::before { background: rgba(255, 182, 193, 0.5); transform: translateX(-50%) rotate(3deg); }
+
+.polaroid:nth-child(even) { transform: rotate(4deg); }
+.polaroid:nth-child(odd) { transform: rotate(-3deg); }
+.polaroid:nth-child(3n) { transform: rotate(6deg); }
+.polaroid:nth-child(4n) { transform: rotate(-5deg); }
+
+.polaroid:hover {
+    transform: scale(1.15) rotate(0deg) translateY(-10px) !important;
+    box-shadow: 10px 15px 25px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+/* Mobile & Dashboard Optimizations */
+@media (max-width: 768px) {
+    body { cursor: auto; background-size: 100% 30px; }
+    .cursor-dot, .cursor-outline { display: none; }
+    * { cursor: auto !important; }
+    
+    .sticker-wrapper { 
+        /* Scale down stickers on mobile */
+        transform: scale(0.6) !important; 
+        opacity: 0.8;
+    }
+    
+    .card { padding: 25px 15px; margin: 20px 10px; }
+    .title { font-size: 2.5rem; }
+    .bottom-note-container { flex-direction: column; text-align: center; }
+    .bottom-note { text-align: center; }
+    
+    .gallery { gap: 20px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .polaroid { padding: 10px 10px 45px 10px; }
+    .polaroid img { height: 160px; }
+    .polaroid::after { font-size: 1.2rem; bottom: 10px; }
+}

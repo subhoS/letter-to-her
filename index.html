@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sulagna Dey, from Subhadeep 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Scrapbook Aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Space+Grotesk:wght@700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Vanilla Tilt for stunning 3D hover effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+</head>
+<body>
+    <!-- GitHub Link for template -->
+    <a href="https://github.com/YOUR_GITHUB_USERNAME/letter-to-her" target="_blank" class="github-link" title="Fork this project on GitHub">
+        <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f496.svg" alt="Fork on GitHub" width="24"> Fork this Template
+    </a>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <div id="container" class="container">
+        <!-- 3D High-Quality Stickers floating around -->
+        <div class="sticker-wrapper fav-1" data-tooltip="Because you love orchids! 🌸"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f338.svg" alt="Orchid"></div>
+        <div class="sticker-wrapper fav-2" data-tooltip="A beautiful maroon rose for you 🌹"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f339.svg" alt="Red Rose"></div>
+        <div class="sticker-wrapper fav-3" data-tooltip="A bright yellow rose 💛"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3f5.svg" alt="Yellow Rose"></div>
+        <div class="sticker-wrapper fav-4" data-tooltip="Meow! Because you love cats 🐱"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f431.svg" alt="Cat"></div>
+        <div class="sticker-wrapper fav-5" data-tooltip="Because you love fishes! 🐟"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f41f.svg" alt="Fish"></div>
+        <div class="sticker-wrapper fav-6" data-tooltip="Unlimited Red Velvet Cake! 🍰"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f370.svg" alt="Red Velvet Cake"></div>
+        <div class="sticker-wrapper fav-7" data-tooltip="Your favorite Black Currant! 🍨"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f368.svg" alt="Ice Cream"></div>
+        <div class="sticker-wrapper fav-8" data-tooltip="Vroom! Because you love bikes 🏍️"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3cd.svg" alt="Bike"></div>
+        <div class="sticker-wrapper fav-9" data-tooltip="For the amazing artist in you 🎨"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3a8.svg" alt="Drawing Palette"></div>
+        <div class="sticker-wrapper fav-10" data-tooltip="Flying to you as soon as I can! ✈️"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/2708.svg" alt="Airplane"></div>
+
+        <!-- Scrapbook Style Main Card -->
+        <div class="card airmail-card" id="question-card" data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.02">
+            <!-- Washi Tape decorations -->
+            <div class="washi-tape tape-1"></div>
+            <div class="washi-tape tape-2"></div>
+            
+            <!-- Long Distance Postmark Stamp -->
+            <div class="postmark">
+                <span>PRIORITY<br>LOVE</span>
+            </div>
+
+            <div class="card-inner">
+                <div class="badge-container">
+                    <span class="scrapbook-badge">Airmail from Subhadeep 💌</span>
+                </div>
+                
+                <h1 class="title">Sulagna, <br><span class="highlight">Distance means nothing...</span><br>Will you be my date? 🥺</h1>
+                
+                <div class="gif-container scrapbook-photo">
+                    <img src="https://media.tenor.com/1GvH254PoxgAAAAi/mocha-bear.gif" alt="Cute bear asking please" class="main-gif">
+                    <!-- Polaroid tape inside -->
+                    <div class="washi-tape tape-3"></div>
+                </div>
+                
+                <div class="buttons">
+                    <button id="yes-btn" class="btn yes-btn">YES! 💕</button>
+                    <button id="no-btn" class="btn no-btn">No 😭</button>
+                </div>
+                
+                <div class="bottom-note-container">
+                    <p class="bottom-note">
+                        P.S. Saving a slice of red velvet & a seat for Gopal Bhar... until I fly to you. ✈️🍰
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success/Celebration Card -->
+        <div class="card hidden" id="success-card">
+            <div class="washi-tape tape-1"></div>
+            <div class="washi-tape tape-2"></div>
+            
+            <h1 class="title success-title">YAYYYYY! ❤️✨</h1>
+            <p class="handwritten-subtitle">My whole world. Love, Subhadeep</p>
+            
+            <div id="gallery" class="gallery">
+                <!-- Images will be injected here via JS -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

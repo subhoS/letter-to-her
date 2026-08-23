@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /Photos-1-001/
