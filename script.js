@@ -751,12 +751,13 @@ if (barcodeBtn && loveTimerContainer) {
 // ==========================================
 // LOCAL DEVELOPMENT TOGGLE
 // ==========================================
-if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:') {
+// We show this if it's NOT the production vercel link. This covers local dev environments (Live Server, file://, localhost, network IPs)
+if (!window.location.hostname.includes('vercel.app')) {
     const devPanel = document.createElement('div');
     devPanel.style.position = 'fixed';
     devPanel.style.top = '10px';
     devPanel.style.left = '10px';
-    devPanel.style.zIndex = '100000';
+    devPanel.style.zIndex = '9999999';
     devPanel.style.background = 'rgba(0,0,0,0.8)';
     devPanel.style.padding = '10px';
     devPanel.style.borderRadius = '8px';
