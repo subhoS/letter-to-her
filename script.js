@@ -40,6 +40,56 @@ if (!updateCountdown()) {
     }, 1000);
 }
 
+// ==========================================
+// COUNTDOWN ROAMING ANIMATIONS (Butterfly & Plane)
+// ==========================================
+const cdRoamButterfly = document.getElementById('cd-roam-butterfly');
+const cdRoamPlane = document.getElementById('cd-roam-plane');
+
+function createRoamingElement(el, speedFactor) {
+    if (!el) return;
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+    let vx = (Math.random() - 0.5) * speedFactor;
+    let vy = (Math.random() - 0.5) * speedFactor;
+    
+    function animate() {
+        if (countdownScreen && countdownScreen.style.display === 'none') return; // Stop if unlocked
+        
+        // Random direction shifts (wind flutter)
+        if (Math.random() < 0.03) {
+            vx += (Math.random() - 0.5) * 1.5;
+            vy += (Math.random() - 0.5) * 1.5;
+        }
+        
+        // Speed caps
+        vx = Math.max(-speedFactor, Math.min(speedFactor, vx));
+        vy = Math.max(-speedFactor, Math.min(speedFactor, vy));
+        
+        x += vx;
+        y += vy;
+        
+        // Soft bounds checking
+        if (x <= 0 || x >= window.innerWidth - 60) vx *= -1;
+        if (y <= 0 || y >= window.innerHeight - 60) vy *= -1;
+        
+        let angle = Math.atan2(vy, vx) * (180 / Math.PI) + 90;
+        
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.transform = `rotate(${angle}deg)`;
+        
+        requestAnimationFrame(animate);
+    }
+    animate();
+}
+
+// Only start them if countdown exists
+if (countdownScreen) {
+    createRoamingElement(cdRoamButterfly, 2.5);
+    createRoamingElement(cdRoamPlane, 3.5); // Plane is a bit faster
+}
+
 // Playful Lock Shake
 const cdLock = document.getElementById('cd-lock');
 if (cdLock) {

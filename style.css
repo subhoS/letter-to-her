@@ -249,25 +249,14 @@ body {
 }
 
 /* Countdown Enhancements */
-.cd-butterfly {
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    margin-left: 25px;
+.cd-roaming {
+    position: fixed;
     width: 45px;
-    z-index: 15;
-    animation: flutter-idle 3s ease-in-out infinite;
-    cursor: pointer;
+    z-index: 1000;
+    pointer-events: none; /* Let clicks pass through to other elements */
     filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
-    transition: all 0.5s ease;
 }
-.cd-butterfly:hover {
-    transform: translate(30px, -40px) rotate(15deg) scale(1.2) !important;
-}
-@keyframes flutter-idle {
-    0%, 100% { transform: translateY(0) rotate(-10deg); }
-    50% { transform: translateY(-10px) rotate(10deg); }
-}
+#cd-roam-plane { width: 55px; }
 
 .shake-animation {
     animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
