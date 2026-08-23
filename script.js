@@ -6,8 +6,7 @@ const countdownScreen = document.getElementById('countdown-screen');
 const mainParent = mainApp.parentNode;
 
 // Target: August 27, 2026, 00:00:00 IST
-// TEST MODE: Temporarily set to 2020 so it unlocks instantly for review!
-const targetDate = new Date("2020-08-27T00:00:00+05:30").getTime();
+const targetDate = new Date("2026-08-27T00:00:00+05:30").getTime();
 
 // Remove mainApp from DOM so it cannot be bypassed by just editing CSS display!
 mainApp.remove();
