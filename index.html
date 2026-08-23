@@ -13,44 +13,71 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
 </head>
 <body>
-    <!-- Countdown Screen -->
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- The Un-bypassable Countdown Screen -->
     <div id="countdown-screen" class="countdown-container">
-        <div class="card airmail-card">
+        <div class="card airmail-card" style="position: relative;">
+            <!-- Ambient Playful Sparkles -->
+            <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/2728.svg" alt="Sparkle" style="position: absolute; top: 15%; left: 10%; width: 35px; animation: float-sticker 4s ease-in-out infinite; z-index: 5;">
+            <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f496.svg" alt="Heart" style="position: absolute; bottom: 20%; right: 10%; width: 40px; animation: float-sticker 5s ease-in-out infinite 1s; z-index: 5;">
+            
+            <!-- Washi Tape decorations -->
             <div class="washi-tape tape-1"></div>
             <div class="washi-tape tape-2"></div>
-            <div class="postmark">
-                <span>PRIORITY<br>WAIT</span>
+            
+            <div class="postmark" style="right: -10px; top: -10px;">
+                PRIORITY WAIT<br><span>AUG 27</span>
             </div>
-            <div class="card-inner">
-                <div class="badge-container">
-                    <span class="scrapbook-badge" style="background:#ffb6c1; color:#333;">Top Secret 💌</span>
-                </div>
-                <h1 class="title">No peeking! 🙈</h1>
-                <p class="bottom-note" style="text-align: center; justify-content: center; border: none; background: transparent; padding: 0;">
+            
+            <div class="countdown-content" id="cd-content-main" style="text-align: center; position: relative; z-index: 10;">
+                <!-- Playful Butterfly resting on the lock -->
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f98b.svg" class="cd-butterfly" alt="Butterfly">
+                
+                <!-- Hand-drawn style aesthetic lock -->
+                <svg id="cd-lock" class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 70px; margin: 20px auto; cursor: pointer; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));">
+                    <rect x="4" y="11" width="16" height="11" rx="2" ry="2" fill="#fffdf5"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    <path d="M12 16.5a1.5 1.5 0 0 1-1.5-1.5c0-1.5 1.5-2.5 1.5-2.5s1.5 1 1.5 2.5a1.5 1.5 0 0 1-1.5 1.5z" fill="#e74c3c" stroke="none"></path>
+                </svg>
+                
+                <h1 class="title">No Peeking!</h1>
+                <p class="handwritten-subtitle" style="font-size: 1.5rem; margin-bottom: 35px;">
                     Something incredibly special unlocks on August 27th...
                 </p>
                 <div class="timer">
-                    <div class="time-box"><span id="cd-days">00</span><span class="time-label">Days</span></div>
-                    <div class="time-box"><span id="cd-hours">00</span><span class="time-label">Hours</span></div>
-                    <div class="time-box"><span id="cd-mins">00</span><span class="time-label">Mins</span></div>
-                    <div class="time-box"><span id="cd-secs">00</span><span class="time-label">Secs</span></div>
+                    <div class="time-box cd-box"><span id="cd-days">00</span><span class="time-label">Days</span></div>
+                    <div class="time-box cd-box"><span id="cd-hours">00</span><span class="time-label">Hours</span></div>
+                    <div class="time-box cd-box"><span id="cd-mins">00</span><span class="time-label">Mins</span></div>
+                    <div class="time-box cd-box"><span id="cd-secs">00</span><span class="time-label">Secs</span></div>
                 </div>
+                
+                <button id="bored-btn" class="btn" style="margin-top: 40px; font-size: 1.1rem; padding: 10px 25px; border-radius: 30px;">I'm Bored! 🎮</button>
+            </div>
+            
+            <!-- Mini Game Screen (Hidden initially) -->
+            <div id="cd-game-screen" class="hidden" style="text-align: center; position: relative; z-index: 10; width: 100%;">
+                <h2 class="title" style="font-size: 2.2rem; margin-bottom: 10px;">Match Our Favorites! 🌸</h2>
+                <p class="handwritten-subtitle" style="font-size: 1.2rem; margin-bottom: 20px;">Find all the pairs while you wait...</p>
+                
+                <div class="memory-grid" id="memory-grid">
+                    <!-- Cards injected via JS -->
+                </div>
+                
+                <button id="back-to-timer-btn" class="btn" style="margin-top: 30px; font-size: 1rem; padding: 8px 20px;">Back to Timer ⏳</button>
             </div>
         </div>
     </div>
 
-    <!-- Main App Content (Hidden until unlocked) -->
+    <!-- Main App Content -->
     <div id="main-app" class="hidden">
         <!-- GitHub Link for template -->
         <a href="https://github.com/subhoS/letter-to-her" target="_blank" class="github-link" title="Fork this project on GitHub">
             <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f496.svg" alt="Fork on GitHub" width="24"> Fork this Template
         </a>
 
-        <!-- Custom Cursor -->
-        <div class="cursor-dot" id="cursor-dot"></div>
-        <div class="cursor-outline" id="cursor-outline"></div>
-
-        <div id="container" class="container">
         <!-- 3D High-Quality Stickers floating around -->
         <div class="sticker-wrapper fav-1" data-tooltip="Because you love orchids! 🌸"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f338.svg" alt="Orchid"></div>
         <div class="sticker-wrapper fav-2" data-tooltip="A beautiful maroon rose for you 🌹"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f339.svg" alt="Red Rose"></div>
@@ -62,8 +89,14 @@
         <div class="sticker-wrapper fav-8" data-tooltip="Vroom! Because you love bikes 🏍️"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3cd.svg" alt="Bike"></div>
         <div class="sticker-wrapper fav-9" data-tooltip="For the amazing artist in you 🎨"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3a8.svg" alt="Drawing Palette"></div>
         <div class="sticker-wrapper fav-10" data-tooltip="Flying to you as soon as I can! ✈️"><img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/2708.svg" alt="Airplane"></div>
+        
+        <!-- Magic Flying Butterfly Sticker -->
+        <div id="butterfly" class="sticker-wrapper butterfly-sticker" data-tooltip="Catch me! ✨">
+            <img class="sticker-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f98b.svg" alt="Butterfly">
+        </div>
 
-        <!-- Scrapbook Style Main Card -->
+        <div id="container" class="container">
+            <!-- Scrapbook Style Main Card -->
         <div class="card airmail-card" id="question-card" data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.02">
             <!-- Washi Tape decorations -->
             <div class="washi-tape tape-1"></div>
@@ -108,6 +141,11 @@
             <h1 class="title success-title">YAYYYYY! ❤️✨</h1>
             <p class="handwritten-subtitle">My whole world. Love, Subhadeep</p>
             
+            <!-- Gamification: Floating Love Notes Tracker -->
+            <div id="notes-tracker" class="hidden" style="text-align: center; font-family: 'Space Grotesk', sans-serif; color: #e74c3c; font-size: clamp(1rem, 2vw, 1.2rem); margin-top: -10px; margin-bottom: 25px; font-weight: bold; background: #fff; padding: 10px 20px; border-radius: 20px; display: inline-block; border: 2px dashed #ffb6c1; box-shadow: 2px 2px 0 rgba(0,0,0,0.1);">
+                💌 Catch the Floating Love Notes! Found: <span id="notes-count">0</span>/5
+            </div>
+            
             <div class="deep-message-container">
                 <p class="deep-message">
                     Sulagna, you are the most beautiful thing that has ever happened to me. Every single day with you is a blessing, and even though there are miles between us right now, my heart is right there with you. I am so incredibly happy and proud to have you in my life. You mean the absolute world to me, and I can't wait to spend forever making sure you know that.
@@ -117,8 +155,89 @@
             <div id="gallery" class="gallery">
                 <!-- Images will be injected here via JS -->
             </div>
+
+            <!-- Gamification: The Promise Boarding Pass -->
+            <div class="boarding-pass">
+                <div class="pass-header">
+                    <span class="airline">LDR AIRLINES ✈️</span>
+                    <span class="pass-class">FIRST CLASS LOVE</span>
+                </div>
+                <div class="pass-body">
+                    <div class="pass-cities">
+                        <div class="city">
+                            <span class="code">DEL</span>
+                            <span class="name">New Delhi</span>
+                        </div>
+                        <div class="plane-icon">✈️</div>
+                        <div class="city">
+                            <span class="code">KGP</span>
+                            <span class="name">Kharagpur</span>
+                        </div>
+                    </div>
+                    <div class="pass-details">
+                        <div class="detail">
+                            <span class="label">PASSENGER</span>
+                            <span class="value">Sulagna Dey</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">DATE</span>
+                            <span class="value">One Day Soon</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">SEAT</span>
+                            <span class="value">Next to you ❤️</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pass-footer">
+                    <div id="barcode-btn" class="barcode" style="cursor: pointer;" title="Scan me! 🔍">|||| || ||| || ||| ||| |||</div>
+                </div>
+            </div>
+
+            <!-- Gamification: Time We've Been in Love (EASTER EGG) -->
+            <div id="love-timer-container" class="love-counter-container hidden">
+                <p class="love-quote">"And I have loved you for every single second of it."</p>
+                <div class="love-timer">
+                    <div class="l-box"><span id="l-days">0</span><span class="l-label">Days</span></div>
+                    <div class="l-box"><span id="l-hours">0</span><span class="l-label">Hrs</span></div>
+                    <div class="l-box"><span id="l-mins">0</span><span class="l-label">Mins</span></div>
+                    <div class="l-box"><span id="l-secs">0</span><span class="l-label">Secs</span></div>
+                </div>
+            </div>
+
+            <!-- Gamification: Airmail Reply Postcard -->
+            <div class="reply-postcard">
+                <div class="postcard-left">
+                    <textarea id="reply-message" placeholder="Write your reply here, my love..."></textarea>
+                </div>
+                <div class="postcard-right">
+                    <div class="postage-stamp" id="send-reply" data-tooltip="Click to Send! 💌">
+                        <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4ec.svg" alt="Mailbox">
+                    </div>
+                    <div class="address-lines">
+                        <div class="line" style="font-family:'Caveat', cursive; font-size: 2rem;">To: Subhadeep</div>
+                        <div class="line" style="font-family:'Caveat', cursive; font-size: 2rem;">From: Sulagna</div>
+                        <div class="line" style="font-family:'Space Grotesk', sans-serif; font-size: 1rem; color:#888;">DESTINATION: MY HEART ✈️</div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
+    
+    <!-- Music Player (Vinyl) -->
+    <div id="music-player" class="music-player" data-tooltip="Press Play for Us 🎵">
+        <div class="vinyl-record">
+            <div class="vinyl-center"></div>
+        </div>
+        <audio id="bg-music" loop>
+            <!-- He will drop The Weeknd mp3 here -->
+            <source src="the-weeknd.mp3" type="audio/mpeg">
+            <!-- Fallback romantic lofi track if the above is missing -->
+            <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
     </div> <!-- Close main-app -->
     
     <script src="script.js"></script>
